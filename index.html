@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Four Player Chess</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <aside class="side-panel left-panel">
+      <div class="brand">
+        <span class="brand-mark">♛</span>
+        <span>QUAD<br>CHESS</span>
+      </div>
+      <div class="players" id="playersLeft"></div>
+    </aside>
+
+    <section class="board-area">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">PASS &amp; PLAY</p>
+          <h1>Four Player Chess</h1>
+        </div>
+        <div class="turn-indicator" id="turnIndicator"></div>
+      </header>
+
+      <div class="board-wrap">
+        <div id="board" class="board" aria-label="Four player chess board"></div>
+      </div>
+
+      <div class="board-footer">
+        <div class="game-status" id="gameStatus">Red to move</div>
+        <div class="controls">
+          <button id="undoBtn" class="control-btn" title="Undo last move">↶ Undo</button>
+          <button id="resetBtn" class="control-btn accent">New game</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side-panel right-panel">
+      <div class="captured-card">
+        <p class="eyebrow">CAPTURED</p>
+        <div id="captured"></div>
+      </div>
+      <div class="rules-card">
+        <p class="eyebrow">QUICK RULES</p>
+        <ul>
+          <li>Red → Blue → Yellow → Green</li>
+          <li>Capture a king to eliminate that player</li>
+          <li>Pawns promote on the far edge</li>
+          <li>You play Red; other players are bots</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="game.js"></script>
+</body>
+</html>
