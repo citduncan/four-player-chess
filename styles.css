@@ -445,7 +445,7 @@ body {
 }
 
 .seat-top {
-  top: 4px;
+  top: -18px;
   left: 50%;
   transform: translateX(-50%);
   background: var(--yellow);
@@ -453,21 +453,21 @@ body {
 }
 
 .seat-right {
-  right: 3px;
+  right: -17px;
   top: 50%;
   transform: translateY(-50%) rotate(90deg);
   background: var(--green);
 }
 
 .seat-bottom {
-  bottom: 4px;
+  bottom: -18px;
   left: 50%;
   transform: translateX(-50%);
   background: var(--red);
 }
 
 .seat-left {
-  left: 3px;
+  left: -17px;
   top: 50%;
   transform: translateY(-50%) rotate(-90deg);
   background: var(--blue);
@@ -522,8 +522,10 @@ body {
   .mode-switch { margin-bottom: 8px; }
   .board-wrap { border-width: 18px; border-radius: 16px; }
   .seat-label { padding: 2px 5px; font-size: 6px; }
-  .seat-left { left: 2px; }
-  .seat-right { right: 2px; }
+  .seat-top { top: -14px; }
+  .seat-bottom { bottom: -14px; }
+  .seat-left { left: -14px; }
+  .seat-right { right: -14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
