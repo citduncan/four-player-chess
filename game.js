@@ -20,7 +20,7 @@ let eliminated = new Set();
 let captured = [];
 let lastMove = null;
 let botTimer = null;
-const humanTeam = "red";
+let gameMode = "bots";
 const botDelay = 650;
 
 const boardEl = document.getElementById("board");
@@ -68,6 +68,7 @@ function setupGame() {
   for (let i = 0; i < 8; i++) board[key(12, 3 + i)] = { team: "green", type: "pawn", moved: false };
 
   render();
+  scheduleBotTurn();
 }
 
 function pieceGlyph(piece) {
@@ -145,7 +146,7 @@ function clickSquare(x, y) {
   const k = key(x, y);
   const piece = board[k];
   const team = teams[currentTeam];
-  if (team !== humanTeam) return;
+  if (gameMode === "bots" && team !== "red") return;
 
   if (selected) {
     const move = validMoves.find(m => m.x === x && m.y === y);
@@ -301,14 +302,14 @@ function getMoves(x, y, piece) {
 function scheduleBotTurn() {
   clearTimeout(botTimer);
   const team = teams[currentTeam];
-  if (team === humanTeam || eliminated.has(team) || eliminated.size === 3) return;
+  if (gameMode === "local" || team === "red" || eliminated.has(team) || eliminated.size === 3) return;
 
   botTimer = setTimeout(playBotMove, botDelay);
 }
 
 function playBotMove() {
   const team = teams[currentTeam];
-  if (team === humanTeam || eliminated.has(team) || eliminated.size === 3) return;
+  if (gameMode === "local" || team === "red" || eliminated.has(team) || eliminated.size === 3) return;
 
   const choices = [];
   const values = { pawn: 1, knight: 3, bishop: 3, rook: 5, queen: 9, king: 100 };
@@ -349,6 +350,22 @@ function showToast(message) {
 }
 
 document.getElementById("resetBtn").addEventListener("click", setupGame);
+document.getElementById("botsModeBtn").addEventListener("click", () => setGameMode("bots"));
+document.getElementById("localModeBtn").addEventListener("click", () => setGameMode("local"));
+
+function setGameMode(mode) {
+  clearTimeout(botTimer);
+  gameMode = mode;
+  document.getElementById("botsModeBtn").classList.toggle("active", mode === "bots");
+  document.getElementById("localModeBtn").classList.toggle("active", mode === "local");
+  document.getElementById("modeHint").textContent =
+    mode === "bots"
+      ? "You play Red; other players are bots"
+      : "All four players take turns on this device";
+  setupGame();
+  showToast(mode === "bots" ? "Bot mode" : "Local 4-player mode");
+}
+
 document.getElementById("undoBtn").addEventListener("click", () => {
   clearTimeout(botTimer);
   const state = history.pop();

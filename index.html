@@ -25,6 +25,11 @@
         <div class="turn-indicator" id="turnIndicator"></div>
       </header>
 
+      <div class="mode-switch" aria-label="Game mode">
+        <button class="mode-btn active" id="botsModeBtn" type="button">Play vs bots</button>
+        <button class="mode-btn" id="localModeBtn" type="button">Local 4-player</button>
+      </div>
+
       <div class="board-wrap">
         <div id="board" class="board" aria-label="Four player chess board"></div>
       </div>
@@ -49,7 +54,7 @@
           <li>Red → Blue → Yellow → Green</li>
           <li>Capture a king to eliminate that player</li>
           <li>Pawns promote on the far edge</li>
-          <li>You play Red; other players are bots</li>
+          <li id="modeHint">You play Red; other players are bots</li>
         </ul>
       </div>
     </aside>
