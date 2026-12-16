@@ -138,7 +138,9 @@ function renderSidebar() {
   turnEl.innerHTML = `<span class="turn-dot"></span><span>${eliminated.has(team) ? "Next player" : labels[team] + " to move"}</span>`;
   statusEl.textContent = eliminated.size === 3 ? labels[team] + " wins!" : labels[team] + " to move";
   capturedEl.innerHTML = captured.map(p => `<span style="color:${colors[p.team]}">${pieceGlyph(p)}</span>`).join("");
-  document.getElementById("undoBtn").disabled = history.length === 0;
+  const undoBtn = document.getElementById("undoBtn");
+  undoBtn.disabled = history.length === 0;
+  undoBtn.title = gameMode === "bots" ? "Undo your last turn" : "Undo last move";
 }
 
 function clickSquare(x, y) {
@@ -368,7 +370,10 @@ function setGameMode(mode) {
 
 document.getElementById("undoBtn").addEventListener("click", () => {
   clearTimeout(botTimer);
-  const state = history.pop();
+  let state = history.pop();
+  if (gameMode === "bots") {
+    while (state && state.currentTeam !== teams.indexOf("red")) state = history.pop();
+  }
   if (!state) return;
   board = state.board;
   currentTeam = state.currentTeam;
