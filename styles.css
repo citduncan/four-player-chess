@@ -454,7 +454,7 @@ body {
 }
 
 .seat-right {
-  right: -1px;
+  right: -16px;
   top: 50%;
   transform: translateY(-50%) rotate(90deg);
   background: var(--green);
@@ -468,7 +468,7 @@ body {
 }
 
 .seat-left {
-  left: -1px;
+  left: -12px;
   top: 50%;
   transform: translateY(-50%) rotate(-90deg);
   background: var(--blue);
@@ -525,8 +525,8 @@ body {
   .seat-label { padding: 2px 5px; font-size: 6px; }
   .seat-top { top: -1px; }
   .seat-bottom { bottom: -1px; }
-  .seat-left { left: -1px; }
-  .seat-right { right: -1px; }
+  .seat-left { left: -12px; }
+  .seat-right { right: -16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
